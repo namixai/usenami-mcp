@@ -1,0 +1,58 @@
+{
+  "name": "@usenami/mcp-server",
+  "version": "0.1.0",
+  "description": "Usenami MCP server — multi-venue perp funding & RWA spread data for AI agents via x402 micropayments on Base.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "usenami-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "keywords": [
+    "mcp",
+    "x402",
+    "agentic-market",
+    "perp",
+    "funding-rates",
+    "rwa",
+    "hyperliquid",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "usenami"
+  ],
+  "author": "Usenami",
+  "license": "MIT",
+  "homepage": "https://usenami.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/namixai/usenami-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/namixai/usenami-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.21.0",
+    "viem": "^2.21.0",
+    "x402-fetch": "^0.6.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

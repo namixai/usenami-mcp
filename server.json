@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.namixai/usenami-mcp",
+  "description": "Usenami — multi-venue perp funding & RWA spread API for AI agents. 4 paid endpoints at $0.001 USDC each (x402 on Base) plus 2 free liveness endpoints. Perp-first, includes Hyperliquid HIP-3 RWA coverage.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/namixai/usenami-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://usenami.io",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@usenami/mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "X402_PRIVATE_KEY",
+          "description": "EVM private key (0x-prefixed, 64 hex chars) of a wallet holding USDC on Base mainnet. Required for paid tools (4 of 6). Free tools work without it. The wallet pays $0.001 per paid call via Coinbase CDP Facilitator — no gas needed.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
