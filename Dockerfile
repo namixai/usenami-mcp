@@ -8,10 +8,9 @@ RUN npm run build
 
 FROM node:20-slim
 WORKDIR /app
-RUN groupadd -r mcp && useradd -r -g mcp -s /bin/false mcp
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist/ dist/
 COPY server.json README.md ./
-USER mcp
+USER node
 ENTRYPOINT ["node", "dist/index.js"]
